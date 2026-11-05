@@ -1,0 +1,5 @@
+=== AGGREGATE CPU UTILISATION OVER 30s ===
+$ cpu_utilisation 30
+counters at start: cpu  65776 164 19943 1051338 1120 0 94 0 0 0
+counters at end:   cpu  67743 164 20464 1084442 1125 0 95 0 0 0
+cpu_utilisation_percent: 6.99

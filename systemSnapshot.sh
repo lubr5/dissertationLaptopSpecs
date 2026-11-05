@@ -6,7 +6,7 @@ if [ "$(id -u)" -eq 0 ]; then
 fi
 
 STAMP=$(date -u +%Y-%m-%d_%H-%M-%S)
-OUT_DIR="systemSnapshots/$STAMP"
+OUT_DIR="results/$STAMP"
 mkdir -p "$OUT_DIR"
 
 

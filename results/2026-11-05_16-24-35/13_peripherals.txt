@@ -1,0 +1,70 @@
+=== RADIOS BLOCKED OR NOT (Wi-Fi, Bluetooth) ===
+$ rfkill list
+0: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+1: dell-wifi: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+2: dell-bluetooth: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+3: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+=== NETWORK RADIO STATE ===
+$ nmcli radio
+WIFI-HW  WIFI     WWAN-HW  WWAN    
+enabled  enabled  missing  enabled 
+=== NETWORK DEVICES AND STATE (no network names) ===
+$ nmcli -t -f DEVICE,TYPE,STATE device
+wlp0s20f3:wifi:connected
+lo:loopback:connected (externally)
+p2p-dev-wlp0s20f3:wifi-p2p:disconnected
+enp0s31f6:ethernet:unavailable
+tailscale0:tun:unmanaged
+=== DISPLAY OUTPUTS (connected or disconnected) ===
+$ grep -H . /sys/class/drm/card1-DP-1/status /sys/class/drm/card1-DP-2/status /sys/class/drm/card1-HDMI-A-1/status /sys/class/drm/card1-eDP-1/status
+/sys/class/drm/card1-DP-1/status:disconnected
+/sys/class/drm/card1-DP-2/status:disconnected
+/sys/class/drm/card1-HDMI-A-1/status:disconnected
+/sys/class/drm/card1-eDP-1/status:connected
+=== USB DEVICES ===
+$ lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 413c:301c Dell Computer Corp. Dell Universal Receiver
+Bus 003 Device 003: ID 0c45:6d50 Microdia Integrated_Webcam_FHD
+Bus 003 Device 004: ID 0a5c:5843 Broadcom Corp. BCM58200 ControlVault 3 (FingerPrint sensor + Contacted SmartCard)
+Bus 003 Device 005: ID 8087:0033 Intel Corp. AX211 Bluetooth
+Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+=== PCI DEVICES (includes graphics hardware) ===
+$ lspci
+0000:00:00.0 Host bridge: Intel Corporation Raptor Lake-P/U 2p+8e cores Host Bridge/DRAM Controller (rev 01)
+0000:00:02.0 VGA compatible controller: Intel Corporation Raptor Lake-P [Iris Xe Graphics] (rev 04)
+0000:00:04.0 Signal processing controller: Intel Corporation Raptor Lake Dynamic Platform and Thermal Framework Processor Participant (rev 01)
+0000:00:06.0 System peripheral: Intel Corporation RST VMD Managed Controller
+0000:00:07.0 PCI bridge: Intel Corporation Raptor Lake-P Thunderbolt 4 PCI Express Root Port #0 (rev 01)
+0000:00:07.1 PCI bridge: Intel Corporation Device a73f (rev 01)
+0000:00:08.0 System peripheral: Intel Corporation GNA Scoring Accelerator module (rev 01)
+0000:00:0d.0 USB controller: Intel Corporation Raptor Lake-P Thunderbolt 4 USB Controller (rev 01)
+0000:00:0d.2 USB controller: Intel Corporation Raptor Lake-P Thunderbolt 4 NHI #0 (rev 01)
+0000:00:0e.0 RAID bus controller: Intel Corporation RST Volume Management Device Controller
+0000:00:12.0 Serial controller: Intel Corporation Alder Lake-P Integrated Sensor Hub (rev 01)
+0000:00:14.0 USB controller: Intel Corporation Alder Lake PCH USB 3.2 xHCI Host Controller (rev 01)
+0000:00:14.2 RAM memory: Intel Corporation Alder Lake PCH Shared SRAM (rev 01)
+0000:00:14.3 Network controller: Intel Corporation Raptor Lake PCH CNVi WiFi (rev 01)
+0000:00:15.0 Serial bus controller: Intel Corporation Alder Lake PCH Serial IO I2C Controller #0 (rev 01)
+0000:00:15.1 Serial bus controller: Intel Corporation Alder Lake PCH Serial IO I2C Controller #1 (rev 01)
+0000:00:16.0 Communication controller: Intel Corporation Alder Lake PCH HECI Controller (rev 01)
+0000:00:16.3 Serial controller: Intel Corporation Alder Lake AMT SOL Redirection (rev 01)
+0000:00:1d.0 PCI bridge: Intel Corporation Alder Lake PCI Express x1 Root Port #10 (rev 01)
+0000:00:1f.0 ISA bridge: Intel Corporation Raptor Lake LPC/eSPI Controller (rev 01)
+0000:00:1f.3 Audio device: Intel Corporation Raptor Lake-P/U/H cAVS (rev 01)
+0000:00:1f.4 SMBus: Intel Corporation Alder Lake PCH-P SMBus Host Controller (rev 01)
+0000:00:1f.5 Serial bus controller: Intel Corporation Alder Lake-P PCH SPI Controller (rev 01)
+0000:00:1f.6 Ethernet controller: Intel Corporation Ethernet Connection (23) I219-LM (rev 01)
+0000:71:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTS525A PCI Express Card Reader (rev 01)
+10000:e0:06.0 PCI bridge: Intel Corporation Raptor Lake PCI Express 4.0 Graphics Port (rev 01)
+10000:e1:00.0 Non-Volatile memory controller: Samsung Electronics Co Ltd NVMe SSD Controller PM9B1 (DRAM-less) (rev 02)

@@ -3,6 +3,18 @@ DURATION_SECS="${1:-900}"
 INTERVAL_SECS="${2:-5}"
 SAMPLES=$((DURATION_SECS / INTERVAL_SECS))
 
+# Keep the monitor on while the logger runs, then put the setting back as it was.
+DPMS_WAS=$(xset q 2>/dev/null | awk '/DPMS is/ {print $3}')
+restore_screen () {
+    if [ "$DPMS_WAS" = "Enabled" ]; then
+        xset +dpms
+    fi
+}
+if [ "$DPMS_WAS" = "Enabled" ]; then
+    xset -dpms
+fi
+trap restore_screen EXIT
+
 LOGIN_AGE=$(ps -u "$(id -un)" -o etimes= --sort=-etimes | head -n 1)
 LOGIN_EPOCH=$(( $(date +%s) - LOGIN_AGE ))
 
