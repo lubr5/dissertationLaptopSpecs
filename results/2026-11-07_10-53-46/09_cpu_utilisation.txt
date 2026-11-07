@@ -1,0 +1,5 @@
+=== AGGREGATE CPU UTILISATION OVER 300s ===
+$ cpu_utilisation 300
+counters at start: cpu  94892 416 30952 2134671 2168 0 443 0 0 0
+counters at end:   cpu  96805 416 32911 2489339 2248 0 454 0 0 0
+cpu_utilisation_percent: 1.08

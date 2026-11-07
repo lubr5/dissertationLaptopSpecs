@@ -104,7 +104,7 @@ capture "SCHEDULED TIMERS (next and last run)" \
 # 09: IDLE CPU UTILISATION
 # DESC: How busy the CPU is
 OUT_FILE="$OUT_DIR/09_cpu_utilisation.txt"
-IDLE_WINDOW=30
+IDLE_WINDOW=120
 
 cpu_utilisation () {
     local secs="$1" first second

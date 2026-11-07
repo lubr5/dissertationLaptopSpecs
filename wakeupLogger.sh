@@ -22,6 +22,7 @@ LOG_FILE="cpuLog_$(date -u +%Y-%m-%d_%H-%M-%S).txt"
 {
     echo "# boot_time_utc: $(date -u -d "$(uptime -s)" +"%Y-%m-%d %H:%M:%S")"
     echo "# login_time_utc: $(date -u -d "@$LOGIN_EPOCH" +"%Y-%m-%d %H:%M:%S")"
+    echo "# dpms_before_run: ${DPMS_WAS:-unknown}"
     echo "secs_since_login time_utc cpu_percent locked monitor"
 } > "$LOG_FILE"
 
@@ -36,7 +37,9 @@ for ((i = 0; i < SAMPLES; i++)); do
                 else printf "NA" }')
     locked=$(pgrep -x i3lock > /dev/null && echo yes || echo no)
     monitor=$(xset q 2>/dev/null | awk '/Monitor is/ {print $3}')
-    monitor="${monitor:-unknown}"
+    if [ -z "$monitor" ]; then
+        if [ "$DPMS_WAS" = "Enabled" ]; then monitor="kept-on"; else monitor="unknown"; fi
+    fi
     elapsed=$(( $(date +%s) - LOGIN_EPOCH ))
     echo "$elapsed $(date -u +%H:%M:%S) $percent $locked $monitor" | tee -a "$LOG_FILE"
     prev="$now"

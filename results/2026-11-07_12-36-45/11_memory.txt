@@ -1,0 +1,15 @@
+=== MEMORY SUMMARY (megabytes) ===
+$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           15130        5315        6006         928        4691        9814
+Swap:           4095           0        4095
+=== KEY MEMORY FIELDS (kilobytes) ===
+$ grep -E ^(MemTotal|MemAvailable|SwapTotal|SwapFree): /proc/meminfo
+MemTotal:       15493296 kB
+MemAvailable:   10049952 kB
+SwapTotal:       4194300 kB
+SwapFree:        4194300 kB
+=== SWAP DEVICES (no output = no swap) ===
+$ swapon --show
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -1

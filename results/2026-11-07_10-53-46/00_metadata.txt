@@ -1,0 +1,12 @@
+=== CURRENT TIME (UTC) ===
+$ date -u
+Sat Nov  7 10:53:46 UTC 2026
+=== LAST BOOT TIME ===
+$ uptime -s
+2026-11-07 10:22:05
+=== SCRIPT CHECKSUM (version of script) ===
+$ sha256sum systemSnapshot.sh
+7ac4d102381b55e8b059e7765a6a57a70f95e10a629cc3cb633729d0ca11e8c6  systemSnapshot.sh
+=== A TOOL THAT DOES NOT EXIST ===
+$ not-a-real-tool
+SKIPPED: not-a-real-tool is not installed

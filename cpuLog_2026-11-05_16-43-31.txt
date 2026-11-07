@@ -1,0 +1,24 @@
+# boot_time_utc: 2026-11-05 16:33:27
+# login_time_utc: 2026-11-05 16:33:49
+# dpms_before_run: Enabled
+secs_since_login time_utc cpu_percent locked monitor
+583 16:43:32 6.89 no kept-on
+584 16:43:33 8.16 no kept-on
+585 16:43:34 11.77 no kept-on
+586 16:43:35 8.42 no kept-on
+587 16:43:36 7.09 no kept-on
+589 16:43:38 8.41 no kept-on
+590 16:43:39 10.56 no kept-on
+591 16:43:40 14.17 no kept-on
+592 16:43:41 8.59 no kept-on
+593 16:43:42 7.89 no kept-on
+594 16:43:43 6.70 no kept-on
+595 16:43:44 8.61 no kept-on
+596 16:43:45 7.69 no kept-on
+597 16:43:46 8.87 no kept-on
+598 16:43:47 8.82 no kept-on
+599 16:43:48 8.75 no kept-on
+600 16:43:49 10.53 no kept-on
+601 16:43:50 10.91 no kept-on
+602 16:43:51 7.66 no kept-on
+603 16:43:52 7.63 no kept-on

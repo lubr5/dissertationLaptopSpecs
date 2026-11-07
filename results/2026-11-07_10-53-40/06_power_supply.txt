@@ -1,0 +1,13 @@
+=== POWER SUPPLY STATE (type, online, status, capacity) ===
+$ grep -H . /sys/class/power_supply/AC/type /sys/class/power_supply/BAT0/type /sys/class/power_supply/ucsi-source-psy-USBC000:001/type /sys/class/power_supply/ucsi-source-psy-USBC000:002/type /sys/class/power_supply/AC/online /sys/class/power_supply/ucsi-source-psy-USBC000:001/online /sys/class/power_supply/ucsi-source-psy-USBC000:002/online /sys/class/power_supply/BAT0/status /sys/class/power_supply/ucsi-source-psy-USBC000:001/status /sys/class/power_supply/ucsi-source-psy-USBC000:002/status /sys/class/power_supply/BAT0/capacity
+/sys/class/power_supply/AC/type:Mains
+/sys/class/power_supply/BAT0/type:Battery
+/sys/class/power_supply/ucsi-source-psy-USBC000:001/type:USB
+/sys/class/power_supply/ucsi-source-psy-USBC000:002/type:USB
+/sys/class/power_supply/AC/online:1
+/sys/class/power_supply/ucsi-source-psy-USBC000:001/online:1
+/sys/class/power_supply/ucsi-source-psy-USBC000:002/online:0
+/sys/class/power_supply/BAT0/status:Charging
+/sys/class/power_supply/ucsi-source-psy-USBC000:001/status:Charging
+/sys/class/power_supply/ucsi-source-psy-USBC000:002/status:Not charging
+/sys/class/power_supply/BAT0/capacity:34

@@ -1,0 +1,347 @@
+=== USER PROCESSES (sorted by lifetime CPU share) ===
+$ ps -u lucia -o pid,ppid,etime,pcpu,pmem,rss,comm --sort=-pcpu
+    PID    PPID     ELAPSED %CPU %MEM   RSS COMMAND
+   4729    4279       15:37 28.7  2.3 364932 spotify
+   4916    4122       15:37  2.9  2.8 443012 Discord
+  16891    3570       00:00  2.9  0.0  3924 bash
+   4509    4278       15:38  2.9  1.1 174768 spotify
+   5240    4216       15:36  1.9  2.8 439388 claude-desktop
+   4121       1       15:39  1.5  2.0 316092 claude-desktop
+   4124       1       15:39  1.3  3.4 531576 spotify
+   4543    4177       15:38  1.0  0.9 153280 Discord
+   4122       1       15:39  0.8  1.3 215864 Discord
+   2751    2749       15:45  0.7  0.6 98320 Xorg
+   4123       1       15:39  0.5  1.8 286080 signal-desktop
+   3863       1       15:40  0.4  0.1 26336 polybar
+   4709    4121       15:37  0.4  0.6 99452 claude-desktop
+   4549    4122       15:38  0.4  0.6 96940 Discord
+   5253    4123       15:36  0.4  1.7 266188 signal-desktop
+   2604    2543       15:45  0.2  0.0 14380 pipewire-pulse
+   4513    4124       15:38  0.2  0.9 146736 spotify
+   4137       1       15:39  0.1  0.0 14156 signal
+   3260    3241       15:43  0.1  0.5 88172 ibus-extension-
+   3315       1       15:43  0.1  0.8 126096 kitty
+   4695    4182       15:37  0.1  0.9 148336 claude-desktop
+   5326    4279       15:35  0.1  0.7 114640 spotify
+   4943    4275       15:37  0.0  0.8 133980 signal-desktop
+   2577    2543       15:45  0.0  0.0 13724 pipewire
+   2600    2543       15:45  0.0  0.2 32180 wireplumber
+   2543       1       15:45  0.0  0.0 14496 systemd
+   3302    3298       15:43  0.0  0.0  2008 dock.sh
+   5444    4121       15:33  0.0  0.7 117172 claude-desktop
+   4931    4216       15:37  0.0  0.6 107620 claude-desktop
+   3258    3241       15:43  0.0  0.5 92396 ibus-ui-gtk3
+   3297    3293       15:43  0.0  0.0  3280 xautolock
+   3386       1       15:42  0.0  0.2 37704 update-notifier
+   5402    4122       15:34  0.0  0.4 76012 Discord
+   4060    3942       15:39  0.0  0.6 93876 snapd-desktop-i
+   3374       1       15:42  0.0  0.4 65376 evolution-alarm
+   2856    2749       15:44  0.0  0.3 48528 i3-with-shmlog
+   2576    2543       15:45  0.0  0.0  5984 dbus-daemon
+   3310    3296       15:43  0.0  0.0  1996 battery-alert.s
+   3942    2543       15:40  0.0  0.0  6500 user-session-he
+   5669    4121       15:29  0.0  0.4 73184 claude-desktop
+   3357    2543       15:42  0.0  0.1 20456 xdg-desktop-por
+   4095    2543       15:39  0.0  0.2 35800 snap
+   3265       1       15:43  0.0  0.4 67560 ibus-x11
+   3568    2543       15:42  0.0  0.1 25144 dunst
+   3369    2543       15:42  0.0  0.1 21844 xdg-desktop-por
+   4956    4123       15:37  0.0  0.4 76724 signal-desktop
+   4252       1       15:39  0.0  0.6 94504 spotify
+   4184    4121       15:39  0.0  0.3 55820 claude-desktop
+   4182    4121       15:39  0.0  0.3 55532 claude-desktop
+   4179    4122       15:39  0.0  0.3 55204 Discord
+   4177    4122       15:39  0.0  0.3 55132 Discord
+   3501    2543       15:42  0.0  0.2 46340 evolution-sourc
+   6983    2543       13:42  0.0  0.0  9436 gvfs-afc-volume
+   4517    4279       15:38  0.0  0.3 50620 spotify
+   4279    4124       15:38  0.0  0.6 102340 spotify
+   3567    3315       15:42  0.0  0.1 24076 kitten
+   3570    3315       15:42  0.0  0.0  6116 bash
+   3241       1       15:43  0.0  0.0  7920 ibus-daemon
+   2749    2489       15:45  0.0  0.0  9780 ly
+   2727    2543       15:45  0.0  0.0 10660 gnome-keyring-d
+   2689    2543       15:45  0.0  0.0  7632 xdg-document-po
+   5433    4121       15:33  0.0  0.0  4360 cowork-linux-he
+   4278    4124       15:38  0.0  0.6 102344 spotify
+   4275    4123       15:38  0.0  0.3 56160 signal-desktop
+   4276    4123       15:38  0.0  0.3 55384 signal-desktop
+   3527    2543       15:42  0.0  0.1 26348 evolution-calen
+   3346    3327       15:42  0.0  0.0  5196 dbus-daemon
+   6959    2543       13:42  0.0  0.0 11008 gvfs-udisks2-vo
+   3541    2543       15:42  0.0  0.1 30748 evolution-addre
+   3509    2543       15:42  0.0  0.2 31988 goa-daemon
+   3487    2543       15:42  0.0  0.0  7104 gvfsd-metadata
+   3355    2543       15:42  0.0  0.0  8308 at-spi2-registr
+   2598    2543       15:45  0.0  0.0  4036 mpris-proxy
+   6978    2543       13:42  0.0  0.0  7416 gvfs-mtp-volume
+   6967    2543       13:42  0.0  0.0  7908 gvfs-gphoto2-vo
+   3327    2543       15:43  0.0  0.0  8320 at-spi-bus-laun
+   3305    3300       15:43  0.0  0.0  1988 keep-awake.sh
+   3270    2543       15:43  0.0  0.0  7848 ibus-portal
+   3247    2543       15:43  0.0  0.0  8880 gvfsd
+   2603    2543       15:45  0.0  0.0  5724 pipewire
+   6989    2543       13:42  0.0  0.0  7164 gvfs-goa-volume
+   3520    2543       15:42  0.0  0.0 10236 goa-identity-se
+   2556    2543       15:45  0.0  0.0  4152 (sd-pam)
+   2711    2543       15:45  0.0  0.0  6700 xdg-permission-
+   3254    2543       15:43  0.0  0.0  7764 gvfsd-fuse
+   3256    3241       15:43  0.0  0.0  8020 ibus-dconf
+   3288    2856       15:43  0.0  0.0  1980 sh
+   3292    3288       15:43  0.0  0.0  7128 xss-lock
+   3293    2856       15:43  0.0  0.0  1984 sh
+   3296    2856       15:43  0.0  0.0  1984 sh
+   3298    2856       15:43  0.0  0.0  1984 sh
+   3300    2856       15:43  0.0  0.0  1988 sh
+   3371       1       15:42  0.0  0.0  8728 agent
+   3491    3241       15:42  0.0  0.0  7936 ibus-engine-sim
+   4209    4179       15:39  0.0  0.0 14128 Discord
+   4216    4184       15:39  0.0  0.0 14352 claude-desktop
+   4414       1       15:38  0.0  0.0  4348 chrome_crashpad
+   4487       1       15:38  0.0  0.0  4404 chrome_crashpad
+  16765    3305       00:12  0.0  0.0  7916 sleep
+  16875    3310       00:02  0.0  0.0  7980 sleep
+  16885    3302       00:01  0.0  0.0  7940 sleep
+  16917   16891       00:00  0.0  0.0  4344 ps
+=== USER BACKGROUND SERVICES (running) ===
+$ systemctl --user list-units --type=service --state=running --no-pager --plain
+UNIT                                                             LOAD   ACTIVE SUB     DESCRIPTION
+at-spi-dbus-bus.service                                          loaded active running Accessibility services bus
+dbus.service                                                     loaded active running D-Bus User Message Bus
+dunst.service                                                    loaded active running Dunst notification daemon
+evolution-addressbook-factory.service                            loaded active running Evolution address book service
+evolution-calendar-factory.service                               loaded active running Evolution calendar service
+evolution-source-registry.service                                loaded active running Evolution source registry
+filter-chain.service                                             loaded active running PipeWire filter chain daemon
+gnome-keyring-daemon.service                                     loaded active running GNOME Keyring daemon
+gvfs-afc-volume-monitor.service                                  loaded active running Virtual filesystem service - Apple File Conduit monitor
+gvfs-daemon.service                                              loaded active running Virtual filesystem service
+gvfs-goa-volume-monitor.service                                  loaded active running Virtual filesystem service - GNOME Online Accounts monitor
+gvfs-gphoto2-volume-monitor.service                              loaded active running Virtual filesystem service - digital camera monitor
+gvfs-metadata.service                                            loaded active running Virtual filesystem metadata service
+gvfs-mtp-volume-monitor.service                                  loaded active running Virtual filesystem service - Media Transfer Protocol monitor
+gvfs-udisks2-volume-monitor.service                              loaded active running Virtual filesystem service - disk device monitor
+mpris-proxy.service                                              loaded active running Bluetooth mpris proxy
+pipewire-pulse.service                                           loaded active running PipeWire PulseAudio
+pipewire.service                                                 loaded active running PipeWire Multimedia Service
+snap.snapd-desktop-integration.snapd-desktop-integration.service loaded active running Service for snap application snapd-desktop-integration.snapd-desktop-integration
+wireplumber.service                                              loaded active running Multimedia Service Session Manager
+xdg-desktop-portal-gtk.service                                   loaded active running Portal service (GTK/GNOME implementation)
+xdg-desktop-portal.service                                       loaded active running Portal service
+xdg-document-portal.service                                      loaded active running flatpak document portal service
+xdg-permission-store.service                                     loaded active running sandboxed app permission store
+
+Legend: LOAD   -> Reflects whether the unit definition was properly loaded.
+        ACTIVE -> The high-level unit activation state, i.e. generalization of SUB.
+        SUB    -> The low-level unit activation state, values depend on unit type.
+
+24 loaded units listed.
+=== ALL PROCESSES FROM EVERY USER, KERNEL THREADS HIDDEN (sorted by lifetime CPU share) ===
+$ ps --ppid 2 -p 2 -N -o user:20,pid,ppid,etime,pcpu,pmem,rss,comm --sort=-pcpu
+USER                     PID    PPID     ELAPSED %CPU %MEM   RSS COMMAND
+lucia                   4729    4279       15:37 28.7  2.3 364932 spotify
+lucia                   4916    4122       15:37  2.9  2.8 443012 Discord
+lucia                   4509    4278       15:38  2.9  1.1 174768 spotify
+lucia                  16891    3570       00:00  2.7  0.0  3924 bash
+lucia                   5240    4216       15:36  1.9  2.8 439388 claude-desktop
+lucia                   4121       1       15:39  1.5  2.0 316092 claude-desktop
+lucia                   4124       1       15:39  1.3  3.4 531576 spotify
+lucia                   4543    4177       15:38  1.0  0.9 153280 Discord
+lucia                   4122       1       15:39  0.8  1.3 215864 Discord
+lucia                   2751    2749       15:45  0.7  0.6 98320 Xorg
+root                   11483       1       07:36  0.6  0.3 50828 fwupd
+lucia                   4123       1       15:39  0.5  1.8 286080 signal-desktop
+lucia                   3863       1       15:40  0.4  0.1 26336 polybar
+lucia                   4709    4121       15:37  0.4  0.6 99452 claude-desktop
+lucia                   4549    4122       15:38  0.4  0.6 96940 Discord
+lucia                   5253    4123       15:36  0.4  1.7 266188 signal-desktop
+lucia                   2604    2543       15:45  0.2  0.0 14380 pipewire-pulse
+messagebus              2004       1       15:55  0.2  0.0  8108 dbus-daemon
+lucia                   4513    4124       15:38  0.2  0.9 146736 spotify
+root                       1       0       16:07  0.1  0.1 16632 systemd
+lucia                   4137       1       15:39  0.1  0.0 14156 signal
+lucia                   3260    3241       15:43  0.1  0.5 88172 ibus-extension-
+lucia                   3315       1       15:43  0.1  0.8 126096 kitty
+lucia                   4695    4182       15:37  0.1  0.9 148336 claude-desktop
+lucia                   5326    4279       15:35  0.1  0.7 114640 spotify
+root                    2022       1       15:55  0.0  0.0  9660 thermald
+root                    2296       1       15:54  0.0  0.2 36300 tailscaled
+root                    2015       1       15:55  0.0  0.2 45892 snapd
+lucia                   4943    4275       15:37  0.0  0.8 133980 signal-desktop
+root                    2222       1       15:55  0.0  0.0 13716 upowerd
+lucia                   2577    2543       15:45  0.0  0.0 13724 pipewire
+root                    2102       1       15:55  0.0  0.1 21880 NetworkManager
+root                     982       1       15:57  0.0  0.0 15316 systemd-udevd
+lucia                   2600    2543       15:45  0.0  0.2 32180 wireplumber
+lucia                   2543       1       15:45  0.0  0.0 14584 systemd
+polkitd                 2010       1       15:55  0.0  0.0 12128 polkitd
+lucia                   3302    3298       15:43  0.0  0.0  2008 dock.sh
+lucia                   5444    4121       15:33  0.0  0.7 117172 claude-desktop
+root                     932       1       15:57  0.0  0.4 71412 systemd-journal
+lucia                   4931    4216       15:37  0.0  0.6 107620 claude-desktop
+systemd-oom              976       1       15:57  0.0  0.0  7448 systemd-oomd
+root                    2021       1       15:55  0.0  0.0  9928 systemd-logind
+lucia                   3258    3241       15:43  0.0  0.5 92396 ibus-ui-gtk3
+lucia                   3297    3293       15:43  0.0  0.0  3280 xautolock
+lucia                   3386       1       15:42  0.0  0.2 37704 update-notifier
+lucia                   5402    4122       15:34  0.0  0.4 76012 Discord
+root                    2024       1       15:55  0.0  0.1 19184 udisksd
+lucia                   4060    3942       15:39  0.0  0.6 93876 snapd-desktop-i
+lucia                   3374       1       15:42  0.0  0.4 65376 evolution-alarm
+lucia                   2856    2749       15:44  0.0  0.3 48528 i3-with-shmlog
+root                    2009       1       15:55  0.0  0.1 29776 networkd-dispat
+lucia                   2576    2543       15:45  0.0  0.0  5984 dbus-daemon
+lucia                   3310    3296       15:43  0.0  0.0  1996 battery-alert.s
+systemd-resolve          977       1       15:57  0.0  0.0 14620 systemd-resolve
+lucia                   3942    2543       15:40  0.0  0.0  6500 user-session-he
+root                    2001       1       15:55  0.0  0.0  7180 bluetoothd
+lucia                   5669    4121       15:29  0.0  0.4 73184 claude-desktop
+lucia                   3357    2543       15:42  0.0  0.1 20456 xdg-desktop-por
+lucia                   4095    2543       15:39  0.0  0.2 35800 snap
+root                    2348       1       15:54  0.0  0.0 12920 ly
+syslog                  2121       1       15:55  0.0  0.0  6556 rsyslogd
+avahi                   2000       1       15:55  0.0  0.0  4724 avahi-daemon
+root                    2478       1       15:48  0.0  0.0  8380 power-profiles-
+cups-browsed            2477       1       15:48  0.0  0.1 22704 cups-browsed
+root                    2168       1       15:55  0.0  0.0 14676 ModemManager
+root                    2016       1       15:55  0.0  0.0  7852 accounts-daemon
+lucia                   3265       1       15:43  0.0  0.4 67560 ibus-x11
+lucia                   3568    2543       15:42  0.0  0.1 25144 dunst
+lucia                   3369    2543       15:42  0.0  0.1 21844 xdg-desktop-por
+lucia                   4956    4123       15:37  0.0  0.4 76724 signal-desktop
+lucia                   4252       1       15:39  0.0  0.6 94504 spotify
+lucia                   4184    4121       15:39  0.0  0.3 55820 claude-desktop
+lucia                   4182    4121       15:39  0.0  0.3 55532 claude-desktop
+root                    2110       1       15:55  0.0  0.0 12532 wpa_supplicant
+lucia                   4179    4122       15:39  0.0  0.3 55204 Discord
+root                    2300       1       15:54  0.0  0.2 32556 unattended-upgr
+root                    2171       1       15:55  0.0  0.0  8152 boltd
+_chrony                 2103    2003       15:55  0.0  0.0  7624 chronyd
+lucia                   4177    4122       15:39  0.0  0.3 55132 Discord
+lucia                   3501    2543       15:42  0.0  0.2 46340 evolution-sourc
+lucia                   6983    2543       13:42  0.0  0.0  9436 gvfs-afc-volume
+lucia                   4517    4279       15:38  0.0  0.3 50620 spotify
+lucia                   4279    4124       15:38  0.0  0.6 102340 spotify
+lucia                   3567    3315       15:42  0.0  0.1 24076 kitten
+lucia                   3570    3315       15:42  0.0  0.0  6116 bash
+lucia                   3241       1       15:43  0.0  0.0  7920 ibus-daemon
+lucia                   2749    2489       15:45  0.0  0.0  9780 ly
+lucia                   2727    2543       15:45  0.0  0.0 10660 gnome-keyring-d
+lucia                   2689    2543       15:45  0.0  0.0  7632 xdg-document-po
+rtkit                   2613       1       15:45  0.0  0.0  3524 rtkit-daemon
+lucia                   5433    4121       15:33  0.0  0.0  4360 cowork-linux-he
+lucia                   4278    4124       15:38  0.0  0.6 102344 spotify
+lucia                   4275    4123       15:38  0.0  0.3 56160 signal-desktop
+lucia                   4276    4123       15:38  0.0  0.3 55384 signal-desktop
+lucia                   3527    2543       15:42  0.0  0.1 26348 evolution-calen
+lucia                   3346    3327       15:43  0.0  0.0  5196 dbus-daemon
+root                    2286       1       15:54  0.0  0.0 12952 cupsd
+root                    2018       1       15:55  0.0  0.0  7464 switcheroo-cont
+root                    2003       1       15:55  0.0  0.0  1996 chronyd-starter
+lucia                   6959    2543       13:42  0.0  0.0 11008 gvfs-udisks2-vo
+lucia                   3541    2543       15:42  0.0  0.1 30748 evolution-addre
+lucia                   3509    2543       15:42  0.0  0.2 31988 goa-daemon
+lucia                   3487    2543       15:42  0.0  0.0  7104 gvfsd-metadata
+lucia                   3355    2543       15:42  0.0  0.0  8308 at-spi2-registr
+lucia                   2598    2543       15:45  0.0  0.0  4036 mpris-proxy
+lucia                   6978    2543       13:42  0.0  0.0  7416 gvfs-mtp-volume
+lucia                   6967    2543       13:42  0.0  0.0  7908 gvfs-gphoto2-vo
+lucia                   3327    2543       15:43  0.0  0.0  8320 at-spi-bus-laun
+lucia                   3305    3300       15:43  0.0  0.0  1988 keep-awake.sh
+lucia                   3270    2543       15:43  0.0  0.0  7848 ibus-portal
+lucia                   3247    2543       15:43  0.0  0.0  8880 gvfsd
+lucia                   2603    2543       15:45  0.0  0.0  5724 pipewire
+lucia                   6989    2543       13:42  0.0  0.0  7164 gvfs-goa-volume
+lucia                   3520    2543       15:42  0.0  0.0 10236 goa-identity-se
+root                    2489    2348       15:45  0.0  0.0 11960 ly
+_chrony                 2131    2103       15:55  0.0  0.0  3344 chronyd
+root                    2017       1       15:55  0.0  0.0  3256 cron
+avahi                   2043    2000       15:55  0.0  0.0  1660 avahi-daemon
+root                    2351       1       15:54  0.0  0.0  2804 agetty
+lucia                   2556    2543       15:45  0.0  0.0  4152 (sd-pam)
+lucia                   2711    2543       15:45  0.0  0.0  6700 xdg-permission-
+root                    2726    2689       15:45  0.0  0.0  2272 fusermount3
+lucia                   3254    2543       15:43  0.0  0.0  7764 gvfsd-fuse
+lucia                   3256    3241       15:43  0.0  0.0  8020 ibus-dconf
+lucia                   3288    2856       15:43  0.0  0.0  1980 sh
+lucia                   3292    3288       15:43  0.0  0.0  7128 xss-lock
+lucia                   3293    2856       15:43  0.0  0.0  1984 sh
+lucia                   3296    2856       15:43  0.0  0.0  1984 sh
+lucia                   3298    2856       15:43  0.0  0.0  1984 sh
+lucia                   3300    2856       15:43  0.0  0.0  1988 sh
+lucia                   3371       1       15:42  0.0  0.0  8728 agent
+lucia                   3491    3241       15:42  0.0  0.0  7936 ibus-engine-sim
+lucia                   4209    4179       15:39  0.0  0.0 14128 Discord
+lucia                   4216    4184       15:39  0.0  0.0 14352 claude-desktop
+lucia                   4414       1       15:38  0.0  0.0  4348 chrome_crashpad
+lucia                   4487       1       15:38  0.0  0.0  4404 chrome_crashpad
+lucia                  16765    3305       00:12  0.0  0.0  7916 sleep
+lucia                  16875    3310       00:02  0.0  0.0  7980 sleep
+lucia                  16885    3302       00:01  0.0  0.0  7940 sleep
+lucia                  16919   16891       00:00  0.0  0.0  4324 ps
+=== SYSTEM SERVICES (running) ===
+$ systemctl list-units --type=service --state=running --no-pager --plain
+UNIT                          LOAD   ACTIVE SUB     DESCRIPTION
+accounts-daemon.service       loaded active running Accounts Service
+avahi-daemon.service          loaded active running Avahi mDNS/DNS-SD Stack
+bluetooth.service             loaded active running Bluetooth service
+bolt.service                  loaded active running Thunderbolt system service
+chrony.service                loaded active running chrony, an NTP client/server
+cron.service                  loaded active running Regular background program processing daemon
+cups-browsed.service          loaded active running Make remote CUPS printers available locally
+cups.service                  loaded active running CUPS Scheduler
+dbus.service                  loaded active running D-Bus System Message Bus
+fwupd.service                 loaded active running Firmware update daemon
+getty@tty1.service            loaded active running Getty on tty1
+ly@tty2.service               loaded active running TUI display manager on tty2
+ModemManager.service          loaded active running Modem Manager
+networkd-dispatcher.service   loaded active running Dispatcher daemon for systemd-networkd
+NetworkManager.service        loaded active running Network Manager
+polkit.service                loaded active running Authorization Manager
+power-profiles-daemon.service loaded active running Power Profiles daemon
+rsyslog.service               loaded active running System Logging Service
+rtkit-daemon.service          loaded active running RealtimeKit Scheduling Policy Service
+snapd.service                 loaded active running Snap Daemon
+switcheroo-control.service    loaded active running Switcheroo Control Proxy service
+systemd-journald.service      loaded active running Journal Service
+systemd-logind.service        loaded active running User Login Management
+systemd-oomd.service          loaded active running Userspace Out-Of-Memory (OOM) Killer
+systemd-resolved.service      loaded active running Network Name Resolution
+systemd-udevd.service         loaded active running Rule-based Manager for Device Events and Files
+tailscaled.service            loaded active running Tailscale node agent
+thermald.service              loaded active running Thermal Daemon Service
+udisks2.service               loaded active running Disk Manager
+unattended-upgrades.service   loaded active running Unattended Upgrades Shutdown
+upower.service                loaded active running Daemon for power management
+user@1000.service             loaded active running User Manager for UID 1000
+wpa_supplicant.service        loaded active running WPA supplicant
+
+Legend: LOAD   -> Reflects whether the unit definition was properly loaded.
+        ACTIVE -> The high-level unit activation state, i.e. generalization of SUB.
+        SUB    -> The low-level unit activation state, values depend on unit type.
+
+33 loaded units listed.
+=== SCHEDULED TIMERS (next and last run) ===
+$ systemctl list-timers --all --no-pager
+NEXT                             LEFT LAST                              PASSED UNIT                           ACTIVATES
+Sat 2026-11-07 12:10:00 GMT  1min 37s Sat 2026-11-07 12:00:03 GMT     8min ago sysstat-collect.timer          sysstat-collect.service
+Sat 2026-11-07 12:34:13 GMT     25min Sat 2026-11-07 11:33:53 GMT            - anacron.timer                  anacron.service
+Sat 2026-11-07 13:51:04 GMT  1h 42min Sat 2026-11-07 12:03:45 GMT 4min 37s ago fwupd-refresh.timer            fwupd-refresh.service
+Sat 2026-11-07 17:23:51 GMT  5h 15min Fri 2026-11-06 12:21:37 GMT            - man-db.timer                   man-db.service
+Sat 2026-11-07 19:15:04 GMT        7h Sat 2026-11-07 10:48:29 GMT            - motd-news.timer                motd-news.service
+Sat 2026-11-07 21:09:00 GMT        9h Fri 2026-11-06 17:12:34 GMT            - apt-daily.timer                apt-daily.service
+Sun 2026-11-08 00:00:00 GMT       11h Sat 2026-11-07 10:22:18 GMT            - dpkg-db-backup.timer           dpkg-db-backup.service
+Sun 2026-11-08 00:00:00 GMT       11h -                                      - sysstat-rotate.timer           sysstat-rotate.service
+Sun 2026-11-08 00:07:00 GMT       11h -                                      - sysstat-summary.timer          sysstat-summary.service
+Sun 2026-11-08 00:12:27 GMT       12h Sat 2026-11-07 10:49:49 GMT            - logrotate.timer                logrotate.service
+Sun 2026-11-08 03:10:35 GMT       15h Sun 2026-11-01 15:56:51 GMT            - e2scrub_all.timer              e2scrub_all.service
+Sun 2026-11-08 06:48:55 GMT       18h Sat 2026-11-07 11:21:19 GMT            - apt-daily-upgrade.timer        apt-daily-upgrade.service
+Sun 2026-11-08 11:57:27 GMT       23h Sat 2026-11-07 11:57:27 GMT    10min ago update-notifier-download.timer update-notifier-download.service
+Sun 2026-11-08 12:07:20 GMT       23h Sat 2026-11-07 12:07:20 GMT  1min 2s ago systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Mon 2026-11-09 01:15:34 GMT 1 day 13h Mon 2026-11-02 09:21:43 GMT            - fstrim.timer                   fstrim.service
+Tue 2026-11-10 03:49:14 GMT    2 days Sun 2026-10-18 20:13:23 IST            - update-notifier-motd.timer     update-notifier-motd.service
+-                                   - -                                      - apport-autoreport.timer        apport-autoreport.service
+-                                   - -                                      - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                   - -                                      - ua-timer.timer                 ua-timer.service
+
+19 timers listed.
