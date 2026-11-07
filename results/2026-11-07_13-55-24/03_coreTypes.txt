@@ -1,0 +1,4 @@
+=== CORE TYPES (cpu_core = fast, cpu_atom = efficient) ===
+$ grep -H . /sys/devices/cpu_core/cpus /sys/devices/cpu_atom/cpus
+/sys/devices/cpu_core/cpus:0-3
+/sys/devices/cpu_atom/cpus:4-11
