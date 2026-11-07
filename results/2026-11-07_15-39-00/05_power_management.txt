@@ -1,0 +1,13 @@
+=== ACPI PLATFORM PROFILE (vendor power switch) ===
+$ grep -H . /sys/firmware/acpi/platform_profile /sys/firmware/acpi/platform_profile_choices
+/sys/firmware/acpi/platform_profile:quiet
+/sys/firmware/acpi/platform_profile_choices:cool quiet balanced performance
+=== POWER PROFILE (power-profiles-daemon) ===
+$ powerprofilesctl get
+power-saver
+=== POWER SERVICES (active or inactive) ===
+$ systemctl is-active tlp thermald power-profiles-daemon auto-cpufreq
+inactive
+active
+active
+inactive

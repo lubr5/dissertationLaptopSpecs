@@ -1,0 +1,36 @@
+=== RAPL DOMAINS (names) ===
+$ grep -H . /sys/class/powercap/intel-rapl-mmio:0/name /sys/class/powercap/intel-rapl:0/name /sys/class/powercap/intel-rapl:0:0/name /sys/class/powercap/intel-rapl:0:1/name /sys/class/powercap/intel-rapl:1/name
+/sys/class/powercap/intel-rapl-mmio:0/name:package-0
+/sys/class/powercap/intel-rapl:0/name:package-0
+/sys/class/powercap/intel-rapl:0:0/name:core
+/sys/class/powercap/intel-rapl:0:1/name:uncore
+/sys/class/powercap/intel-rapl:1/name:psys
+=== RAPL ENERGY COUNTER PERMISSIONS (not their values) ===
+$ ls -l /sys/class/powercap/intel-rapl-mmio:0/energy_uj /sys/class/powercap/intel-rapl:0/energy_uj /sys/class/powercap/intel-rapl:0:0/energy_uj /sys/class/powercap/intel-rapl:0:1/energy_uj /sys/class/powercap/intel-rapl:1/energy_uj
+-r-------- 1 root root 4096 Nov  7 15:50 /sys/class/powercap/intel-rapl-mmio:0/energy_uj
+-r-------- 1 root root 4096 Nov  7 15:41 /sys/class/powercap/intel-rapl:0/energy_uj
+-r-------- 1 root root 4096 Nov  7 15:50 /sys/class/powercap/intel-rapl:0:0/energy_uj
+-r-------- 1 root root 4096 Nov  7 15:50 /sys/class/powercap/intel-rapl:0:1/energy_uj
+-r-------- 1 root root 4096 Nov  7 15:50 /sys/class/powercap/intel-rapl:1/energy_uj
+=== RAPL POWER LIMITS (microwatts) ===
+$ grep -H . /sys/class/powercap/intel-rapl-mmio:0/constraint_0_name /sys/class/powercap/intel-rapl-mmio:0/constraint_1_name /sys/class/powercap/intel-rapl-mmio:0/constraint_2_name /sys/class/powercap/intel-rapl:0/constraint_0_name /sys/class/powercap/intel-rapl:0/constraint_1_name /sys/class/powercap/intel-rapl:0/constraint_2_name /sys/class/powercap/intel-rapl:0:0/constraint_0_name /sys/class/powercap/intel-rapl:0:1/constraint_0_name /sys/class/powercap/intel-rapl:1/constraint_0_name /sys/class/powercap/intel-rapl:1/constraint_1_name /sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw /sys/class/powercap/intel-rapl-mmio:0/constraint_1_power_limit_uw /sys/class/powercap/intel-rapl-mmio:0/constraint_2_power_limit_uw /sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw /sys/class/powercap/intel-rapl:0/constraint_1_power_limit_uw /sys/class/powercap/intel-rapl:0/constraint_2_power_limit_uw /sys/class/powercap/intel-rapl:0:0/constraint_0_power_limit_uw /sys/class/powercap/intel-rapl:0:1/constraint_0_power_limit_uw /sys/class/powercap/intel-rapl:1/constraint_0_power_limit_uw /sys/class/powercap/intel-rapl:1/constraint_1_power_limit_uw
+/sys/class/powercap/intel-rapl-mmio:0/constraint_0_name:long_term
+/sys/class/powercap/intel-rapl-mmio:0/constraint_1_name:short_term
+/sys/class/powercap/intel-rapl-mmio:0/constraint_2_name:peak_power
+/sys/class/powercap/intel-rapl:0/constraint_0_name:long_term
+/sys/class/powercap/intel-rapl:0/constraint_1_name:short_term
+/sys/class/powercap/intel-rapl:0/constraint_2_name:peak_power
+/sys/class/powercap/intel-rapl:0:0/constraint_0_name:long_term
+/sys/class/powercap/intel-rapl:0:1/constraint_0_name:long_term
+/sys/class/powercap/intel-rapl:1/constraint_0_name:long_term
+/sys/class/powercap/intel-rapl:1/constraint_1_name:short_term
+/sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw:19500000
+/sys/class/powercap/intel-rapl-mmio:0/constraint_1_power_limit_uw:55000000
+/sys/class/powercap/intel-rapl-mmio:0/constraint_2_power_limit_uw:114000000
+/sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw:200000000
+/sys/class/powercap/intel-rapl:0/constraint_1_power_limit_uw:55000000
+/sys/class/powercap/intel-rapl:0/constraint_2_power_limit_uw:114000000
+/sys/class/powercap/intel-rapl:0:0/constraint_0_power_limit_uw:0
+/sys/class/powercap/intel-rapl:0:1/constraint_0_power_limit_uw:0
+/sys/class/powercap/intel-rapl:1/constraint_0_power_limit_uw:0
+/sys/class/powercap/intel-rapl:1/constraint_1_power_limit_uw:189000000

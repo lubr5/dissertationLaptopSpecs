@@ -1,0 +1,33 @@
+=== THERMAL ZONES (type, then temperature) ===
+$ grep -H . /sys/class/thermal/thermal_zone0/type /sys/class/thermal/thermal_zone1/type /sys/class/thermal/thermal_zone10/type /sys/class/thermal/thermal_zone11/type /sys/class/thermal/thermal_zone2/type /sys/class/thermal/thermal_zone3/type /sys/class/thermal/thermal_zone4/type /sys/class/thermal/thermal_zone5/type /sys/class/thermal/thermal_zone6/type /sys/class/thermal/thermal_zone7/type /sys/class/thermal/thermal_zone8/type /sys/class/thermal/thermal_zone9/type /sys/class/thermal/thermal_zone0/temp /sys/class/thermal/thermal_zone1/temp /sys/class/thermal/thermal_zone10/temp /sys/class/thermal/thermal_zone11/temp /sys/class/thermal/thermal_zone2/temp /sys/class/thermal/thermal_zone3/temp /sys/class/thermal/thermal_zone4/temp /sys/class/thermal/thermal_zone5/temp /sys/class/thermal/thermal_zone6/temp /sys/class/thermal/thermal_zone7/temp /sys/class/thermal/thermal_zone8/temp /sys/class/thermal/thermal_zone9/temp
+/sys/class/thermal/thermal_zone0/type:INT3400 Thermal
+/sys/class/thermal/thermal_zone1/type:TCPU
+/sys/class/thermal/thermal_zone10/type:x86_pkg_temp
+/sys/class/thermal/thermal_zone11/type:iwlwifi_1
+/sys/class/thermal/thermal_zone2/type:TCPU_PCI
+/sys/class/thermal/thermal_zone3/type:WWSR
+/sys/class/thermal/thermal_zone4/type:CHGR
+/sys/class/thermal/thermal_zone5/type:TSKN
+/sys/class/thermal/thermal_zone6/type:AMBF
+/sys/class/thermal/thermal_zone7/type:DIMM
+/sys/class/thermal/thermal_zone8/type:TGPU
+/sys/class/thermal/thermal_zone9/type:TBTY
+/sys/class/thermal/thermal_zone0/temp:20000
+/sys/class/thermal/thermal_zone1/temp:46050
+/sys/class/thermal/thermal_zone10/temp:47000
+/sys/class/thermal/thermal_zone11/temp:38000
+/sys/class/thermal/thermal_zone2/temp:47000
+/sys/class/thermal/thermal_zone3/temp:34050
+/sys/class/thermal/thermal_zone4/temp:40050
+/sys/class/thermal/thermal_zone5/temp:40050
+/sys/class/thermal/thermal_zone6/temp:35050
+/sys/class/thermal/thermal_zone7/temp:50
+/sys/class/thermal/thermal_zone8/temp:50
+/sys/class/thermal/thermal_zone9/temp:31050
+=== FAN SPEEDS (rpm, if exposed) ===
+$ grep -H . /sys/class/hwmon/hwmon5/fan1_input /sys/class/hwmon/hwmon6/fan1_input
+/sys/class/hwmon/hwmon5/fan1_input:0
+/sys/class/hwmon/hwmon6/fan1_input:0
+=== SENSORS SUMMARY (needs lm-sensors, skipped if not installed) ===
+$ sensors
+SKIPPED: sensors is not installed
