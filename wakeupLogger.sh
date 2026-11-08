@@ -17,8 +17,8 @@ trap restore_screen EXIT
 
 LOGIN_AGE=$(ps -u "$(id -un)" -o etimes= --sort=-etimes | head -n 1)
 LOGIN_EPOCH=$(( $(date +%s) - LOGIN_AGE ))
-
-LOG_FILE="cpuLog_$(date -u +%Y-%m-%d_%H-%M-%S).txt"
+mkdir -p wakeupLogs
+LOG_FILE="wakeupLogs/cpuLog_$(date -u +%Y-%m-%d_%H-%M-%S).txt"
 {
     echo "# boot_time_utc: $(date -u -d "$(uptime -s)" +"%Y-%m-%d %H:%M:%S")"
     echo "# login_time_utc: $(date -u -d "@$LOGIN_EPOCH" +"%Y-%m-%d %H:%M:%S")"
