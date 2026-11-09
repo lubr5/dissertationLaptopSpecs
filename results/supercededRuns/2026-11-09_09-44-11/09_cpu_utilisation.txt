@@ -1,0 +1,5 @@
+=== AGGREGATE CPU UTILISATION OVER 120s ===
+$ cpu_utilisation 120
+counters at start: cpu  71630 309 18743 475022 1297 0 349 0 0 0
+counters at end:   cpu  74052 309 20147 612116 1336 0 365 0 0 0
+cpu_utilisation_percent: 2.73

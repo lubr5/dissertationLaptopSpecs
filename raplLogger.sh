@@ -14,11 +14,30 @@ pkg=$(dirname "$(grep -lx package-0 $domain/intel-rapl:*/name)")
 psys=$(dirname "$(grep -lx psys $domain/intel-rapl:*/name)")
 echo "package: $pkg   psys: $psys"
 
+# Record backlight & brightness status (impacts psys)
+backlight=$(ls -d /sys/class/backlight/* | head -1)
+brightness=$(( 100 * $(cat $backlight/brightness) / $(cat $backlight/max_brightness) ))
+echo "brightness: $brightness %"
+echo "backlight: $backlight"
+
+# Record battery (impacts psys)
+battery=$(ls -d /sys/class/power_supply/BAT* | head -1)
+echo "battery: $(cat $battery/status), $(cat $battery/capacity) %"
+
 # Read from both RAPL counters (sudo)
 energy_pkg=$(cat $pkg/energy_uj)
 energy_psys=$(cat $psys/energy_uj)
 echo "package counter: $energy_pkg   psys counter: $energy_psys"
-echo "time_utc package_Watts psys_Watts" > "$out"
+# Write the conditions at the top of the log file
+{
+  echo "# start_utc: $(date -u +%Y-%m-%d_%H:%M:%S)"
+  echo "# boot_utc: $(date -u -d "$(uptime -s)" +%Y-%m-%d_%H:%M:%S)"
+  echo "# secs_since_boot_at_start: $(cut -d' ' -f1 /proc/uptime)"
+  echo "# brightness_%: $brightness"
+  echo "# battery: $(cat $battery/status), $(cat $battery/capacity) %"
+  echo "# duration_s: $duration   interval_s: $interval"
+  echo "time_utc package_Watts psys_Watts"
+} > "$out"
 end=$((SECONDS + duration))
 
 # Get maximum RAPL value for both domains
