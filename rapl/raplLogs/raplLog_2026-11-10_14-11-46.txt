@@ -1,0 +1,15 @@
+# start_utc: 2026-11-10_14:11:46
+# boot_utc: 2026-11-10_13:51:47
+# secs_since_boot_at_start: 1198.29
+# login_time_utc: 2026-11-10 13:52:09
+# secs_since_login_at_start: 1177
+# brightness_%: 100
+# battery: Discharging, 78 %
+# duration_s: 30   interval_s: 5
+time_utc package_Watts psys_Watts
+14:11:51 2.67 9.18
+14:11:56 2.84 9.80
+14:12:01 3.12 11.02
+14:12:06 2.30 9.79
+14:12:11 2.28 9.78
+14:12:16 2.14 8.10

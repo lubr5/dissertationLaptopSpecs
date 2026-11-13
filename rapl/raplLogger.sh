@@ -24,6 +24,11 @@ echo "backlight: $backlight"
 battery=$(ls -d /sys/class/power_supply/BAT* | head -1)
 echo "battery: $(cat $battery/status), $(cat $battery/capacity) %"
 
+# Login time: age of the oldest process owned by the logged-in user
+login_user=${SUDO_USER:-$(id -un)}
+login_age=$(ps -u "$login_user" -o etimes= --sort=-etimes | head -n 1)
+login_epoch=$(( $(date +%s) - login_age ))
+
 # Read from both RAPL counters (sudo)
 energy_pkg=$(cat $pkg/energy_uj)
 energy_psys=$(cat $psys/energy_uj)
@@ -33,6 +38,8 @@ echo "package counter: $energy_pkg   psys counter: $energy_psys"
   echo "# start_utc: $(date -u +%Y-%m-%d_%H:%M:%S)"
   echo "# boot_utc: $(date -u -d "$(uptime -s)" +%Y-%m-%d_%H:%M:%S)"
   echo "# secs_since_boot_at_start: $(cut -d' ' -f1 /proc/uptime)"
+  echo "# login_time_utc: $(date -u -d "@$login_epoch" +"%Y-%m-%d %H:%M:%S")"
+  echo "# secs_since_login_at_start: $(( $(date +%s) - login_epoch ))"
   echo "# brightness_%: $brightness"
   echo "# battery: $(cat $battery/status), $(cat $battery/capacity) %"
   echo "# duration_s: $duration   interval_s: $interval"
