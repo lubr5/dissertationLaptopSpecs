@@ -1,4 +1,4 @@
-import time, glob, os, csv, multiprocessing
+import time, glob, os, csv, multiprocessing, subprocess
 from datetime import datetime, timezone
 from codecarbon import OfflineEmissionsTracker
 
@@ -9,6 +9,37 @@ RESULTS_DIRECTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__))
 # Unit Conversion
 MICROJOULES_PER_JOULE = 1e6
 JOULES_PER_KILOWATTHOUR = 3.6e6
+
+# Charger connected?
+def readAcOnline():
+    for supplyTypeFilePath in glob.glob("/sys/class/power_supply/*/type"):
+        if readTextFile(supplyTypeFilePath) == "Mains":
+            return readTextFile(os.path.join(os.path.dirname(supplyTypeFilePath), "online"))
+    return "unavailable"
+
+# Run powerprofilesctl get
+def readPowerProfile():
+    try:
+        completedCommand = subprocess.run(["powerprofilesctl", "get"], capture_output=True, text=True, timeout=3, check=True)
+        return completedCommand.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return "unavailable"
+
+# Read system file
+def readTextFile(filePath):
+    try:
+        with open(filePath) as textFile:
+            return textFile.read().strip()
+    except OSError:
+        return "unavailable"
+
+# Get the conditions of the run using above functions
+def collectRunConditions():
+    return {
+        "acOnline": readAcOnline(),
+        "powerProfile": readPowerProfile(),
+        "platformProfile": readTextFile("/sys/firmware/acpi/platform_profile"),
+    }
 
 # Dynamically find RAPL files
 def findRaplDomainDirectory(domainName):
@@ -73,6 +104,7 @@ def runAllCoreBusyLoop(seconds):
 
 # Start emissions tracker - can pass in any code as a parameter e.g. LSTM workloads
 def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
+    runConditions = collectRunConditions() # battery, charging, conditions
     emissionsTracker = OfflineEmissionsTracker(country_iso_code="IRL", force_ram_power=0,
         project_name=label, measure_power_secs=1, save_to_file=True,
         output_dir=os.path.dirname(codeCarbonCsvPath), output_file=os.path.basename(codeCarbonCsvPath),
@@ -106,6 +138,7 @@ def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
         "pkgCounterWrapped": pkgCounterWrapped,
         "psysCounterWrapped": psysCounterWrapped,
         "codeCarbonRunId": str(emissionsData.run_id),
+        "runConditions": runConditions,
     }
 
 # Append CodeCarbon's Results to CSV
