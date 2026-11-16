@@ -1,7 +1,7 @@
 import time, os, csv, subprocess, glob, multiprocessing
 from datetime import datetime, timezone
 from codecarbon import OfflineEmissionsTracker
-from conditions import collectRunConditions
+from conditions import collectRunConditions, findChangedConditions
 
 # Path Consts
 POWERCAP_DIRECTORY_PATH = "/sys/class/powercap"
@@ -90,6 +90,8 @@ def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
     endUTC = datetime.now(timezone.utc).isoformat()
     pkgAfter = readEnergy(PKG_FILE_PATH)
     psysAfter = readEnergy(PSYS_FILE_PATH)
+    endConditions = collectRunConditions() # read again after the window closes
+    changedConditionNames = findChangedConditions(runConditions, endConditions) # did any of the condition info change
     emissionsData = emissionsTracker.final_emissions_data
 
     # Run overflow check
@@ -109,6 +111,10 @@ def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
         "psysCounterWrapped": psysCounterWrapped,
         "codeCarbonRunId": str(emissionsData.run_id),
         **runConditions,
+        "endPackageTemperatureCelsius": endConditions["packageTemperatureCelsius"],
+        "endBatteryCapacityPercent": endConditions["batteryCapacityPercent"],
+        "conditionsChanged": bool(changedConditionNames),
+        "changedConditionNames": "|".join(changedConditionNames),
     }
 
 # Append CodeCarbon's Results to CSV

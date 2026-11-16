@@ -68,6 +68,14 @@ def readTextFile(filePath):
     except OSError:
         return "unavailable"
 
+# Conditions that should stay fixed during a run
+CONTROLLED_CONDITION_NAMES = ("acOnline", "powerProfile", "platformProfile", "screenBrightnessPercent", "batteryStatus", "cpuGovernors", "energyPerformancePreferences", "turboDisabled")
+
+# Which  conditions differ between the start and end of a run
+def findChangedConditions(startConditions, endConditions):
+    return [conditionName for conditionName in CONTROLLED_CONDITION_NAMES
+            if startConditions[conditionName] != endConditions[conditionName]]
+
 # Get the conditions of the run using above functions
 def collectRunConditions():
     batteryDirectory = findBatteryDirectory()
