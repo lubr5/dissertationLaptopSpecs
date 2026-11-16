@@ -1,0 +1,3 @@
+label,windowDurationSeconds,codeCarbonDurationSeconds,packageJoules,psysJoules,codeCarbonCpuJoules,pkgCounterWrapped,psysCounterWrapped
+idle,34.876769177000824,33.51913836300082,117.496953,390.963782,97.88672930932802,False,False
+load,33.06145610399835,33.04818477400113,182.834188,468.340537,172.5589000470082,False,False

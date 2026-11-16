@@ -1,13 +1,14 @@
-import time
-import glob
-import os
-from codecarbon import EmissionsTracker
+import time, glob, os, csv, multiprocessing
+from datetime import datetime, timezone
+from codecarbon import OfflineEmissionsTracker
 
+# Path Consts
 POWERCAP_DIRECTORY_PATH = "/sys/class/powercap"
+RESULTS_DIRECTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),"results")
 
 # Unit Conversion
 MICROJOULES_PER_JOULE = 1e6
-JOULES_PER_KILOWATTHOUR = 3e6
+JOULES_PER_KILOWATTHOUR = 3.6e6
 
 # Dynamically find RAPL files
 def findRaplDomainDirectory(domainName):
@@ -57,16 +58,34 @@ def runBusyLoop(seconds):
     while time.time() < end:
         sum (i*i for i in range(10000))
 
-# Start emissions tracker
-def measureEnergy(label, workloadFunction):
-    emissionsTracker = EmissionsTracker(measure_power_secs=1, save_to_file=False, log_level="error") # define emissions tracker
+# Completely occupy all cores
+def runAllCoreBusyLoop(seconds):
+    numCores = os.cpu_count() # find cores
+    workerProcesses = [
+        multiprocessing.Process(target=runBusyLoop, args=(seconds,))
+        for workerIndex in range(numCores)
+    ] # start launching all processes
+    for workerProcess in workerProcesses:
+        workerProcess.start()
+    for workerProcess in workerProcesses:
+        workerProcess.join()
+
+
+# Start emissions tracker - can pass in any code as a parameter e.g. LSTM workloads
+def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
+    emissionsTracker = OfflineEmissionsTracker(country_iso_code="IRL", force_ram_power=0,
+        project_name=label, measure_power_secs=1, save_to_file=True,
+        output_dir=os.path.dirname(codeCarbonCsvPath), output_file=os.path.basename(codeCarbonCsvPath),
+        log_level="error") # define emissions tracker
     pkgBefore = readEnergy(PKG_FILE_PATH)
     psysBefore = readEnergy(PSYS_FILE_PATH)
+    startUTC = datetime.now(timezone.utc).isoformat()
     windowStart = time.perf_counter() # start a run
     emissionsTracker.start()
     workloadFunction()
     emissionsTracker.stop()
     windowEnd = time.perf_counter()
+    endUTC = datetime.now(timezone.utc).isoformat()
     pkgAfter = readEnergy(PKG_FILE_PATH)
     psysAfter = readEnergy(PSYS_FILE_PATH)
     emissionsData = emissionsTracker.final_emissions_data
@@ -77,6 +96,8 @@ def measureEnergy(label, workloadFunction):
 
     return {
         "label": label,
+        "startUTC": startUTC,
+        "endUTC": endUTC,
         "windowDurationSeconds": windowEnd - windowStart,
         "codeCarbonDurationSeconds": emissionsData.duration,
         "packageJoules": pkgDelta / MICROJOULES_PER_JOULE,
@@ -84,7 +105,18 @@ def measureEnergy(label, workloadFunction):
         "codeCarbonCpuJoules": emissionsData.cpu_energy * JOULES_PER_KILOWATTHOUR,
         "pkgCounterWrapped": pkgCounterWrapped,
         "psysCounterWrapped": psysCounterWrapped,
+        "codeCarbonRunId": str(emissionsData.run_id),
     }
+
+# Append CodeCarbon's Results to CSV
+def appendResultToCsv(csvPath, result):
+    os.makedirs(os.path.dirname(csvPath), exist_ok=True)
+    newFile = not os.path.exists(csvPath)
+    with open(csvPath, "a", newline="") as csvFile:
+        csvWriter = csv.DictWriter(csvFile, fieldnames=list(result.keys()))
+        if newFile:
+            csvWriter.writeheader()
+        csvWriter.writerow(result)
 
 # Main
 if __name__ == "__main__":
@@ -92,8 +124,13 @@ if __name__ == "__main__":
     print("psys counter:", PSYS_FILE_PATH)
     print("package-0 max range (µJ):", PKG_MAX_MICROJOULES)
     print("psys max range (µJ):", PSYS_MAX_MICROJOULES)
-    for label, workloadFunction in [("idle", lambda: time.sleep(30)), ("load", lambda: runBusyLoop(30))]:
-        measurementResult = measureEnergy(label, workloadFunction)
+    sessionTimestamp = datetime.now(timezone.utc).strftime('%Y-%m-%d_%H-%M-%S')
+    csvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"measurements_{sessionTimestamp}.csv")
+    codeCarbonCsvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"codecarbon_{sessionTimestamp}.csv")
+
+    for label, workloadFunction in [("idle", lambda: time.sleep(30)), ("load", lambda: runBusyLoop(30)), ("allCoreLoad", lambda: runAllCoreBusyLoop(30))]:
+        measurementResult = measureEnergy(label, workloadFunction, codeCarbonCsvPath)
+        appendResultToCsv(csvPath, measurementResult)
         packageWatts = measurementResult["packageJoules"] / measurementResult["windowDurationSeconds"]
         codeCarbonWatts = measurementResult["codeCarbonCpuJoules"] / measurementResult["codeCarbonDurationSeconds"]
 
