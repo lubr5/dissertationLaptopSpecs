@@ -1,6 +1,7 @@
-import time, glob, os, csv, multiprocessing, subprocess
+import time, os, csv, subprocess, glob, multiprocessing
 from datetime import datetime, timezone
 from codecarbon import OfflineEmissionsTracker
+from conditions import collectRunConditions
 
 # Path Consts
 POWERCAP_DIRECTORY_PATH = "/sys/class/powercap"
@@ -9,37 +10,6 @@ RESULTS_DIRECTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__))
 # Unit Conversion
 MICROJOULES_PER_JOULE = 1e6
 JOULES_PER_KILOWATTHOUR = 3.6e6
-
-# Charger connected?
-def readAcOnline():
-    for supplyTypeFilePath in glob.glob("/sys/class/power_supply/*/type"):
-        if readTextFile(supplyTypeFilePath) == "Mains":
-            return readTextFile(os.path.join(os.path.dirname(supplyTypeFilePath), "online"))
-    return "unavailable"
-
-# Run powerprofilesctl get
-def readPowerProfile():
-    try:
-        completedCommand = subprocess.run(["powerprofilesctl", "get"], capture_output=True, text=True, timeout=3, check=True)
-        return completedCommand.stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        return "unavailable"
-
-# Read system file
-def readTextFile(filePath):
-    try:
-        with open(filePath) as textFile:
-            return textFile.read().strip()
-    except OSError:
-        return "unavailable"
-
-# Get the conditions of the run using above functions
-def collectRunConditions():
-    return {
-        "acOnline": readAcOnline(),
-        "powerProfile": readPowerProfile(),
-        "platformProfile": readTextFile("/sys/firmware/acpi/platform_profile"),
-    }
 
 # Dynamically find RAPL files
 def findRaplDomainDirectory(domainName):
@@ -138,7 +108,7 @@ def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
         "pkgCounterWrapped": pkgCounterWrapped,
         "psysCounterWrapped": psysCounterWrapped,
         "codeCarbonRunId": str(emissionsData.run_id),
-        "runConditions": runConditions,
+        **runConditions,
     }
 
 # Append CodeCarbon's Results to CSV
