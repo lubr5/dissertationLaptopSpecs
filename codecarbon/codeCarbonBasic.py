@@ -1,4 +1,4 @@
-import time, os, csv, subprocess, glob, multiprocessing
+import time, os, csv, glob, multiprocessing
 from datetime import datetime, timezone
 from codecarbon import OfflineEmissionsTracker
 from conditions import collectRunConditions, findChangedConditions, readAggregateCpuTimes, cpuUtilisationPercentBetween
@@ -6,8 +6,8 @@ from conditions import collectRunConditions, findChangedConditions, readAggregat
 # Path Consts
 POWERCAP_DIRECTORY_PATH = "/sys/class/powercap"
 RESULTS_DIRECTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),"results")
-REPEATS = 8 # how many times a run should be repeated
-WORKLOAD_DURATION = 150
+REPEATS = 7 # how many times a run should be repeated
+WORKLOAD_DURATION = 300
 
 # Unit Conversion
 MICROJOULES_PER_JOULE = 1e6
@@ -147,12 +147,12 @@ if __name__ == "__main__":
     csvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"measurements_{sessionTimestamp}.csv")
     codeCarbonCsvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"codecarbon_{sessionTimestamp}.csv")
 
-    workloadsLabel = [("idle", lambda: time.sleep(WORKLOAD_DURATION)) ]#, ("load", lambda: runBusyLoop(WORKLOAD_DURATION)), ("allCoreLoad", lambda: runAllCoreBusyLoop(WORKLOAD_DURATION))]
-    totalRuns = REPEATS * len(workloadsLabel) * 2
+    workloadsLabel = [("b0", lambda: time.sleep(WORKLOAD_DURATION)) ]#, ("load", lambda: runBusyLoop(WORKLOAD_DURATION)), ("allCoreLoad", lambda: runAllCoreBusyLoop(WORKLOAD_DURATION))]
+    ccOrder = (True,)
+    totalRuns = REPEATS * len(workloadsLabel) * len(ccOrder)
     print("runs:", totalRuns, "| estimated minutes:", round(totalRuns * WORKLOAD_DURATION / 60))
 
     for repeatIndex in range(REPEATS): # repeat each run
-        ccOrder = (True, False) if repeatIndex % 2 == 0 else (False, True)
         for label, workloadFunction in workloadsLabel:
             for ccEnabled in ccOrder:
                 measurementResult = measureEnergy(label, workloadFunction, codeCarbonCsvPath, repeatIndex, ccEnabled)
