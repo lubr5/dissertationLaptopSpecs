@@ -6,7 +6,8 @@ from conditions import collectRunConditions, findChangedConditions, readAggregat
 # Path Consts
 POWERCAP_DIRECTORY_PATH = "/sys/class/powercap"
 RESULTS_DIRECTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),"results")
-REPEATS = 5 # how many times a run should be repeated
+REPEATS = 8 # how many times a run should be repeated
+WORKLOAD_DURATION = 150
 
 # Unit Conversion
 MICROJOULES_PER_JOULE = 1e6
@@ -146,18 +147,19 @@ if __name__ == "__main__":
     csvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"measurements_{sessionTimestamp}.csv")
     codeCarbonCsvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"codecarbon_{sessionTimestamp}.csv")
 
-    workloadsLabel = [("idle", lambda: time.sleep(30)), ("load", lambda: runBusyLoop(30)), ("allCoreLoad", lambda: runAllCoreBusyLoop(30))]
-    for repeatIndex in range(REPEATS): # repeat each run
-        for label, workloadFunction in workloadsLabel:
-            measurementResult = measureEnergy(label, workloadFunction, codeCarbonCsvPath, repeatIndex)
-            appendResultToCsv(csvPath, measurementResult)
-            packageWatts = measurementResult["packageJoules"] / measurementResult["windowDurationSeconds"]
-            codeCarbonWatts = measurementResult["codeCarbonCpuJoules"] / measurementResult["codeCarbonDurationSeconds"]
+    workloadsLabel = [("idle", lambda: time.sleep(WORKLOAD_DURATION)) ]#, ("load", lambda: runBusyLoop(WORKLOAD_DURATION)), ("allCoreLoad", lambda: runAllCoreBusyLoop(WORKLOAD_DURATION))]
+    totalRuns = REPEATS * len(workloadsLabel) * 2
+    print("runs:", totalRuns, "| estimated minutes:", round(totalRuns * WORKLOAD_DURATION / 60))
 
-            print("--JOULES OUTPUT: RAPL PACKAGE-0, RAPL PSYS, CODECARBON PACKAGE-0---")
-            print(label, "| raw pkg J: ", round(measurementResult["packageJoules"], 3), "| raw psys J: ", round(measurementResult["psysJoules"], 3),
-                  "| codecarbon cpu J: ", round(measurementResult["codeCarbonCpuJoules"], 3), "\n")
-            print("---WATT OUTPUT: COMPARISON OF RAPL/CODECARBON SECONDS & RAPL/CODECARBON WATTAGE---")
-            print(label, "| raw duration (seconds):", round(measurementResult["windowDurationSeconds"], 3),
-                  "| codecarbon duration (seconds):", round(measurementResult["codeCarbonDurationSeconds"], 3),
-                  "| raw pkg W:", round(packageWatts, 3), "| codecarbon cpu W:", round(codeCarbonWatts, 3), "\n")
+    for repeatIndex in range(REPEATS): # repeat each run
+        ccOrder = (True, False) if repeatIndex % 2 == 0 else (False, True)
+        for label, workloadFunction in workloadsLabel:
+            for ccEnabled in ccOrder:
+                measurementResult = measureEnergy(label, workloadFunction, codeCarbonCsvPath, repeatIndex, ccEnabled)
+                appendResultToCsv(csvPath, measurementResult)
+                packageWatts = measurementResult["packageJoules"] / measurementResult["windowDurationSeconds"]
+                print(label, "| repeat", repeatIndex, "| CodeCarbon", "on " if ccEnabled else "off",
+                    "| window s:", round(measurementResult["windowDurationSeconds"], 1),
+                    "| pkg J:", round(measurementResult["packageJoules"], 1),
+                    "| pkg W:", round(packageWatts, 3),
+                    "| changed:", measurementResult["conditionsChanged"])
