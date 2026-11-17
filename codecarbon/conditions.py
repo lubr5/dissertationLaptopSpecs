@@ -76,21 +76,39 @@ def findChangedConditions(startConditions, endConditions):
     return [conditionName for conditionName in CONTROLLED_CONDITION_NAMES
             if startConditions[conditionName] != endConditions[conditionName]]
 
+# Total and idle CPU time since boot, from first line of /proc/stat
+def readAggregateCpuTimes():
+    try:
+        cpuTimeValues = [int(cpuTimeField) for cpuTimeField in readTextFile("/proc/stat").splitlines()[0].split()[1:9]]
+        return sum(cpuTimeValues), cpuTimeValues[3] + cpuTimeValues[4]  # total, idle + iowait
+    except (IndexError, ValueError):
+        return None
+
+# Whole-machine CPU use% between two readings (same formula as wakeupLogger.sh)
+def cpuUtilisationPercentBetween(startCpuTimes, endCpuTimes):
+    if startCpuTimes is None or endCpuTimes is None:
+        return "unavailable"
+    totalCpuTimeElapsed = endCpuTimes[0] - startCpuTimes[0]
+    idleCpuTimeElapsed = endCpuTimes[1] - startCpuTimes[1]
+    if totalCpuTimeElapsed <= 0:
+        return "unavailable"
+    return round(100 * (1 - idleCpuTimeElapsed / totalCpuTimeElapsed), 2)
+
 # Get the conditions of the run using above functions
 def collectRunConditions():
     batteryDirectory = findBatteryDirectory()
     return {
-        "acOnline": readAcOnline(),
-        "powerProfile": readPowerProfile(),
-        "platformProfile": readTextFile("/sys/firmware/acpi/platform_profile"),
-        "screenBrightnessPercent": readScreenBrightnessPercent(),
-        "batteryStatus": readTextFile(os.path.join(batteryDirectory, "status")) if batteryDirectory else "unavailable",
-        "batteryCapacityPercent": readTextFile(os.path.join(batteryDirectory, "capacity")) if batteryDirectory else "unavailable",
-        "cpuGovernors": readDistinctCpuSettingValues("scaling_governor"),
-        "energyPerformancePreferences": readDistinctCpuSettingValues("energy_performance_preference"),
-        "turboDisabled": readTextFile("/sys/devices/system/cpu/intel_pstate/no_turbo"),
-        "packageTemperatureCelsius": readPackageTemperatureCelsius(),
-        "secondsSinceBoot": readSecondsSinceBoot(),
-        "secondsSinceLogin": readSecondsSinceLogin(),
-        "kernelRelease": platform.release(),
+        "acOnline": readAcOnline(), # charger connected?
+        "powerProfile": readPowerProfile(), # power-saver/balanced/performance (OS)
+        "platformProfile": readTextFile("/sys/firmware/acpi/platform_profile"), # quiet/balanced/performance (firmware)
+        "screenBrightnessPercent": readScreenBrightnessPercent(), # screen brightness (psys)
+        "batteryStatus": readTextFile(os.path.join(batteryDirectory, "status")) if batteryDirectory else "unavailable", #charging/discharging
+        "batteryCapacityPercent": readTextFile(os.path.join(batteryDirectory, "capacity")) if batteryDirectory else "unavailable", #battery %
+        "cpuGovernors": readDistinctCpuSettingValues("scaling_governor"), #kernel CPU freq polling
+        "energyPerformancePreferences": readDistinctCpuSettingValues("energy_performance_preference"), #CPU: power vs speed
+        "turboDisabled": readTextFile("/sys/devices/system/cpu/intel_pstate/no_turbo"), #turbo on/off
+        "packageTemperatureCelsius": readPackageTemperatureCelsius(), #cpu temp
+        "secondsSinceBoot": readSecondsSinceBoot(), #busier sooner after boot
+        "secondsSinceLogin": readSecondsSinceLogin(), #login apps startup busy
+        "kernelRelease": platform.release(), #kernel version
     }

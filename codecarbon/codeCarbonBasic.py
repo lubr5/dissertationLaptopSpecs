@@ -1,11 +1,12 @@
 import time, os, csv, subprocess, glob, multiprocessing
 from datetime import datetime, timezone
 from codecarbon import OfflineEmissionsTracker
-from conditions import collectRunConditions, findChangedConditions
+from conditions import collectRunConditions, findChangedConditions, readAggregateCpuTimes, cpuUtilisationPercentBetween
 
 # Path Consts
 POWERCAP_DIRECTORY_PATH = "/sys/class/powercap"
 RESULTS_DIRECTORY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),"results")
+REPEATS = 5 # how many times a run should be repeated
 
 # Unit Conversion
 MICROJOULES_PER_JOULE = 1e6
@@ -73,48 +74,56 @@ def runAllCoreBusyLoop(seconds):
 
 
 # Start emissions tracker - can pass in any code as a parameter e.g. LSTM workloads
-def measureEnergy(label, workloadFunction, codeCarbonCsvPath):
+def measureEnergy(label, workloadFunction, codeCarbonCsvPath, repeatIndex, ccEnabled):
     runConditions = collectRunConditions() # battery, charging, conditions
-    emissionsTracker = OfflineEmissionsTracker(country_iso_code="IRL", force_ram_power=0,
-        project_name=label, measure_power_secs=1, save_to_file=True,
-        output_dir=os.path.dirname(codeCarbonCsvPath), output_file=os.path.basename(codeCarbonCsvPath),
-        log_level="error") # define emissions tracker
-    pkgBefore = readEnergy(PKG_FILE_PATH)
-    psysBefore = readEnergy(PSYS_FILE_PATH)
-    startUTC = datetime.now(timezone.utc).isoformat()
-    windowStart = time.perf_counter() # start a run
-    emissionsTracker.start()
-    workloadFunction()
-    emissionsTracker.stop()
-    windowEnd = time.perf_counter()
-    endUTC = datetime.now(timezone.utc).isoformat()
-    pkgAfter = readEnergy(PKG_FILE_PATH)
-    psysAfter = readEnergy(PSYS_FILE_PATH)
-    endConditions = collectRunConditions() # read again after the window closes
-    changedConditionNames = findChangedConditions(runConditions, endConditions) # did any of the condition info change
-    emissionsData = emissionsTracker.final_emissions_data
+    if ccEnabled:
+        emissionsTracker = OfflineEmissionsTracker(country_iso_code="IRL", force_ram_power=0,
+            project_name=label, measure_power_secs=1, save_to_file=True,
+            output_dir=os.path.dirname(codeCarbonCsvPath), output_file=os.path.basename(codeCarbonCsvPath),
+            log_level="error") # define emissions tracker
+    pkgBefore = readEnergy(PKG_FILE_PATH)					#pkg counter at start
+    psysBefore = readEnergy(PSYS_FILE_PATH)					#psys counter at start
+    startCpuTimes = readAggregateCpuTimes()					#cpu busy/idle totals at start
+    startUTC = datetime.now(timezone.utc).isoformat()				#clock at start
+    windowStart = time.perf_counter()					        #start run precise timer
+    if ccEnabled:
+        emissionsTracker.start()							#sampling begins
+    workloadFunction()								#work invoked
+    if ccEnabled:
+        emissionsTracker.stop()							#sampling stops
+    windowEnd = time.perf_counter()						#end run precise timer
+    endCpuTimes = readAggregateCpuTimes()					#cpu busy/idle totals at end
+    endUTC = datetime.now(timezone.utc).isoformat()				#clock at end
+    pkgAfter = readEnergy(PKG_FILE_PATH)					#pkg counter at end
+    psysAfter = readEnergy(PSYS_FILE_PATH)					#psys counter at end
+    endConditions = collectRunConditions()				        #post-run conditions
+    changedConditionNames = findChangedConditions(runConditions, endConditions) # did any conditions change
+    emissionsData = emissionsTracker.final_emissions_data if ccEnabled else None   # CodeCarbon's results, or None
 
     # Run overflow check
     pkgDelta, pkgCounterWrapped = energyDelta(pkgBefore, pkgAfter, PKG_MAX_MICROJOULES)
     psysDelta, psysCounterWrapped = energyDelta(psysBefore, psysAfter, PSYS_MAX_MICROJOULES)
 
     return {
-        "label": label,
-        "startUTC": startUTC,
-        "endUTC": endUTC,
-        "windowDurationSeconds": windowEnd - windowStart,
-        "codeCarbonDurationSeconds": emissionsData.duration,
-        "packageJoules": pkgDelta / MICROJOULES_PER_JOULE,
-        "psysJoules": psysDelta / MICROJOULES_PER_JOULE,
-        "codeCarbonCpuJoules": emissionsData.cpu_energy * JOULES_PER_KILOWATTHOUR,
-        "pkgCounterWrapped": pkgCounterWrapped,
-        "psysCounterWrapped": psysCounterWrapped,
-        "codeCarbonRunId": str(emissionsData.run_id),
-        **runConditions,
-        "endPackageTemperatureCelsius": endConditions["packageTemperatureCelsius"],
-        "endBatteryCapacityPercent": endConditions["batteryCapacityPercent"],
-        "conditionsChanged": bool(changedConditionNames),
-        "changedConditionNames": "|".join(changedConditionNames),
+        "label": label,                                                                       #workload name
+        "startUTC": startUTC, 								      #clock time opened
+        "endUTC": endUTC,								      #clock time closed
+        "windowDurationSeconds": windowEnd - windowStart,				      #length RAPL window
+        "codeCarbonEnabled": ccEnabled,						      #CodeCarbon switched on?
+        "codeCarbonDurationSeconds": emissionsData.duration if ccEnabled else "",	      #length CodeCarbon window
+        "packageJoules": pkgDelta / MICROJOULES_PER_JOULE,				      #RAPL pkg-0 read
+        "psysJoules": psysDelta / MICROJOULES_PER_JOULE,				      #RAPL psys read
+        "codeCarbonCpuJoules": emissionsData.cpu_energy * JOULES_PER_KILOWATTHOUR if ccEnabled else "",            #CodeCarbon read
+        "pkgCounterWrapped": pkgCounterWrapped,						      #Did pkg overflow?
+        "psysCounterWrapped": psysCounterWrapped,					      #Did psys overflow?
+        "codeCarbonRunId": str(emissionsData.run_id) if ccEnabled else "",		      #Run id for csv
+        **runConditions,								      #conditions.py
+        "cpuUtilisationPercent": cpuUtilisationPercentBetween(startCpuTimes, endCpuTimes),    #how busy machine was
+        "endPackageTemperatureCelsius": endConditions["packageTemperatureCelsius"],	      #CPU temp post-run
+        "endBatteryCapacityPercent": endConditions["batteryCapacityPercent"],		      #Battery % post-run
+        "conditionsChanged": bool(changedConditionNames),				      #Did conditions change mid-run?
+        "changedConditionNames": "|".join(changedConditionNames),			      #Which conditions changed?
+        "repeatIndex": repeatIndex,							      #Iteration
     }
 
 # Append CodeCarbon's Results to CSV
@@ -137,17 +146,18 @@ if __name__ == "__main__":
     csvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"measurements_{sessionTimestamp}.csv")
     codeCarbonCsvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"codecarbon_{sessionTimestamp}.csv")
 
-    for label, workloadFunction in [("idle", lambda: time.sleep(30)), ("load", lambda: runBusyLoop(30)), ("allCoreLoad", lambda: runAllCoreBusyLoop(30))]:
-        measurementResult = measureEnergy(label, workloadFunction, codeCarbonCsvPath)
-        appendResultToCsv(csvPath, measurementResult)
-        packageWatts = measurementResult["packageJoules"] / measurementResult["windowDurationSeconds"]
-        codeCarbonWatts = measurementResult["codeCarbonCpuJoules"] / measurementResult["codeCarbonDurationSeconds"]
+    workloadsLabel = [("idle", lambda: time.sleep(30)), ("load", lambda: runBusyLoop(30)), ("allCoreLoad", lambda: runAllCoreBusyLoop(30))]
+    for repeatIndex in range(REPEATS): # repeat each run
+        for label, workloadFunction in workloadsLabel:
+            measurementResult = measureEnergy(label, workloadFunction, codeCarbonCsvPath, repeatIndex)
+            appendResultToCsv(csvPath, measurementResult)
+            packageWatts = measurementResult["packageJoules"] / measurementResult["windowDurationSeconds"]
+            codeCarbonWatts = measurementResult["codeCarbonCpuJoules"] / measurementResult["codeCarbonDurationSeconds"]
 
-        print("--JOULES OUTPUT: RAPL PACKAGE-0, RAPL PSYS, CODECARBON PACKAGE-0---")
-        print(label, "| raw pkg J: ", round(measurementResult["packageJoules"], 3),
-              "| raw psys J: ", round(measurementResult["psysJoules"], 3),
-              "| codecarbon cpu J: ", round(measurementResult["codeCarbonCpuJoules"], 3), "\n")
-        print("---WATT OUTPUT: COMPARISON OF RAPL/CODECARBON SECONDS & RAPL/CODECARBON WATTAGE---")
-        print(label, "| raw duration (seconds):", round(measurementResult["windowDurationSeconds"], 3),
-              "| codecarbon duration (seconds):", round(measurementResult["codeCarbonDurationSeconds"], 3),
-              "| raw pkg W:", round(packageWatts, 3), "| codecarbon cpu W:", round(codeCarbonWatts, 3), "\n")
+            print("--JOULES OUTPUT: RAPL PACKAGE-0, RAPL PSYS, CODECARBON PACKAGE-0---")
+            print(label, "| raw pkg J: ", round(measurementResult["packageJoules"], 3), "| raw psys J: ", round(measurementResult["psysJoules"], 3),
+                  "| codecarbon cpu J: ", round(measurementResult["codeCarbonCpuJoules"], 3), "\n")
+            print("---WATT OUTPUT: COMPARISON OF RAPL/CODECARBON SECONDS & RAPL/CODECARBON WATTAGE---")
+            print(label, "| raw duration (seconds):", round(measurementResult["windowDurationSeconds"], 3),
+                  "| codecarbon duration (seconds):", round(measurementResult["codeCarbonDurationSeconds"], 3),
+                  "| raw pkg W:", round(packageWatts, 3), "| codecarbon cpu W:", round(codeCarbonWatts, 3), "\n")
