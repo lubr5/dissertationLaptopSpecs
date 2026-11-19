@@ -21,3 +21,14 @@ Specific to my CPU. Change `codecarbon/setup.sh` if the CPU differs<br>
 This script sets up a venv, installs CodeCarbon, and gives CodeCarbon access to the RAPL counters (root-only by default) by setting up a group allowing $USER to access RAPL<br>
 `bash codecarbon/setup.sh` will also allow `bash rapl/raplLogger.sh` to run without the use of `sudo`<br>
 Perform a `sudo reboot` and run `bash codecarbon/verifySetup.sh` to allow group modification to take affect
+
+# Taking Idle Baseline
+From the codecarbon directory<br>
+Run `bash checks/preScript.sh` to perform all of the tasks required to take an idle baseline, including but not limited to:<br>
+- Turning off autolock
+- Checking charging status, backlight and brightness
+- Killing background processes
+If `preScript.sh` returns `True`, it will automatically begin taking measurements with `codeCarbonBasic.py`<br>
+The measuring process will last **35 minutes** <br>
+After the measurements are taken they will be available in the `/results` folder <br>
+Run `bash checks/postScript.sh` to reinstate xautolock
