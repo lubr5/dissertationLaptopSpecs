@@ -98,6 +98,7 @@ def cpuUtilisationPercentBetween(startCpuTimes, endCpuTimes):
 def collectRunConditions():
     batteryDirectory = findBatteryDirectory()
     return {
+        "bootId": readTextFile("/proc/sys/kernel/random/boot_id"), 
         "acOnline": readAcOnline(), # charger connected?
         "powerProfile": readPowerProfile(), # power-saver/balanced/performance (OS)
         "platformProfile": readTextFile("/sys/firmware/acpi/platform_profile"), # quiet/balanced/performance (firmware)

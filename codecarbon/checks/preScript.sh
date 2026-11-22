@@ -96,6 +96,7 @@ fi
 # 9. Screen blanking off: DPMS disabled and screen saver timeout 0
 xsetQueryOutput=$(xset q 2>/dev/null)
 xautolock -disable
+pkill -x xautolock
 xset -dpms
 xset s off
 if [[ -z "$xsetQueryOutput" ]]; then

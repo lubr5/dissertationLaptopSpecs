@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Pre-session check for B0 / measurement runs.
-# Prints a plain-English line for every check that fails, then True (all passed) or False.
-# Exit code: 0 for True, 1 for False. It changes nothing on the laptop.
-# Not checkable here (still manual): xautolock disabled, Wi-Fi/Bluetooth/Tailscale same as
-# other sessions, no USB changes during the session.
-
+# Pre-session setup and check for B0 / measurement runs.
+# First it quits the listed apps, stops automatic screen locking (xautolock) and turns off
+# screen blanking. Then it checks the setup, prints a plain-English line for every check
+# that fails, and ends with True (all passed) or False.
+# Exit code: 0 for True, 1 for False.
+# Not checkable here (still manual): Wi-Fi/Bluetooth/Tailscale same as other sessions,
+# no USB changes during the session, normal charger (not the monitor-capable cable).
 MINIMUM_SECONDS_SINCE_LOGIN=300
 EXPECTED_POWER_PROFILE="power-saver"
 EXPECTED_BATTERY_STATUS="Not charging"
@@ -17,6 +18,13 @@ reportProblem() {
     allChecksPassed=false
     echo "- $1"
 }
+
+# 0. change everything the script is allowed to change, then check below.
+pkill -i "$APPLICATIONS_THAT_MUST_BE_CLOSED"
+pkill -x xautolock
+xset -dpms
+xset s off
+sleep 5
 
 # 1. At least 5 minutes since login (age of the user's oldest process, as in raplLogger.sh)
 secondsSinceLogin=$(ps -u "$(id -un)" -o etimes= --sort=-etimes 2>/dev/null | head -n 1 | tr -d ' ')
@@ -104,6 +112,11 @@ else
     if [[ "$screenSaverTimeoutSeconds" != "0" ]]; then
         reportProblem "The screen saver is on (blanks after ${screenSaverTimeoutSeconds} seconds). Run: xset s off"
     fi
+fi
+
+# 10. Automatic screen locking stopped
+if pgrep -x xautolock > /dev/null; then
+    reportProblem "Automatic screen locking (xautolock) is still running. Run: pkill -x xautolock"
 fi
 
 if [[ "$allChecksPassed" == true ]]; then
