@@ -147,7 +147,7 @@ if __name__ == "__main__":
     csvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"measurements_{sessionTimestamp}.csv")
     codeCarbonCsvPath = os.path.join(RESULTS_DIRECTORY_PATH, f"codecarbon_{sessionTimestamp}.csv")
 
-    workloadsLabel = [("b0", lambda: time.sleep(WORKLOAD_DURATION)) ]#, ("load", lambda: runBusyLoop(WORKLOAD_DURATION)), ("allCoreLoad", lambda: runAllCoreBusyLoop(WORKLOAD_DURATION))]
+    workloadsLabel = [("b1", lambda: time.sleep(WORKLOAD_DURATION)) ]#, ("load", lambda: runBusyLoop(WORKLOAD_DURATION)), ("allCoreLoad", lambda: runAllCoreBusyLoop(WORKLOAD_DURATION))]
     ccOrder = (True,)
     totalRuns = REPEATS * len(workloadsLabel) * len(ccOrder)
     print("runs:", totalRuns, "| estimated minutes:", round(totalRuns * WORKLOAD_DURATION / 60))

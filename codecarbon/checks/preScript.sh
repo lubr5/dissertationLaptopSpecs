@@ -10,7 +10,7 @@ EXPECTED_POWER_PROFILE="power-saver"
 EXPECTED_BATTERY_STATUS="Not charging"
 EXPECTED_SCREEN_BRIGHTNESS_PERCENT=100
 EXPECTED_KEYBOARD_BACKLIGHT_LEVEL=0
-APPLICATIONS_THAT_MUST_BE_CLOSED="firefox|claude|spotify|discord|signal"
+APPLICATIONS_THAT_MUST_BE_CLOSED="firefox|claude|spotify|discord|signal" # edit to your own day-to-day apps
 
 allChecksPassed=true
 reportProblem() {
@@ -95,7 +95,6 @@ fi
 
 # 9. Screen blanking off: DPMS disabled and screen saver timeout 0
 xsetQueryOutput=$(xset q 2>/dev/null)
-xautolock -disable
 pkill -x xautolock
 xset -dpms
 xset s off
@@ -120,4 +119,3 @@ else
     echo "False"
     exit 1
 fi
-

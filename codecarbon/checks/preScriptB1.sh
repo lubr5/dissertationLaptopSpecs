@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pre-session setup and check for B0 / measurement runs.
+# Pre-session setup and check for B1 (AI-NNC stack running, idle) measurement runs.
 # First it quits the listed apps, stops automatic screen locking (xautolock) and turns off
 # screen blanking. Then it checks the setup, prints a plain-English line for every check
 # that fails, and ends with True (all passed) or False.
@@ -11,7 +11,10 @@ EXPECTED_POWER_PROFILE="power-saver"
 EXPECTED_BATTERY_STATUS="Not charging"
 EXPECTED_SCREEN_BRIGHTNESS_PERCENT=100
 EXPECTED_KEYBOARD_BACKLIGHT_LEVEL=0
-APPLICATIONS_THAT_MUST_BE_CLOSED="firefox|claude|spotify|discord|signal"
+APPLICATIONS_THAT_MUST_BE_CLOSED="firefox|claude|spotify|discord|signal" # edit to your own day-to-day apps
+EXPECTED_RUNNING_CONTAINER_COUNT=11
+AI_NNC_HEALTH_URL="http://localhost:8000/health"
+MINIMUM_SECONDS_SINCE_AINNC_START=300
 
 allChecksPassed=true
 reportProblem() {
@@ -94,11 +97,31 @@ if [[ -n "$openApplicationNames" ]]; then
     reportProblem "These apps are still running: ${openApplicationNames}. Close them."
 fi
 
-# 8. No Docker containers running (no Docker, or Docker not running, counts as none)
-runningContainerNames=$(docker ps --format '{{.Names}}' 2>/dev/null | paste -sd ',' | sed 's/,/, /g')
-if [[ -n "$runningContainerNames" ]]; then
-    reportProblem "Docker containers are still running: ${runningContainerNames}. Stop them."
+# 8. AI-NNC stack running: exactly the expected number of containers, and the API reports healthy
+runningContainerCount=$(docker ps -q 2>/dev/null | wc -l)
+if (( runningContainerCount != EXPECTED_RUNNING_CONTAINER_COUNT )); then
+    reportProblem "${runningContainerCount} Docker containers are running, but the AI-NNC needs exactly ${EXPECTED_RUNNING_CONTAINER_COUNT}. Start it (docker compose up -d in the ai_nn_controller folder) and stop anything else."
 fi
+aiNncHealthResponse=$(curl -sf "$AI_NNC_HEALTH_URL" 2>/dev/null)
+if ! grep -q '"status":"healthy"' <<< "$aiNncHealthResponse"; then
+    reportProblem "The AI-NNC API at ${AI_NNC_HEALTH_URL} is not reporting healthy. Check it with: curl ${AI_NNC_HEALTH_URL}"
+fi
+if (( runningContainerCount > 0 )); then
+    containerStartTimes=$(docker inspect -f '{{.State.StartedAt}}' $(docker ps -q) 2>/dev/null)
+    newestContainerStartEpochSeconds=0
+    while read -r containerStartTime; do
+        containerStartEpochSeconds=$(date -d "$containerStartTime" +%s 2>/dev/null)
+        if (( containerStartEpochSeconds > newestContainerStartEpochSeconds )); then
+            newestContainerStartEpochSeconds=$containerStartEpochSeconds
+        fi
+    done <<< "$containerStartTimes"
+    secondsSinceStackStart=$(( $(date +%s) - newestContainerStartEpochSeconds ))
+    if (( secondsSinceStackStart < MINIMUM_SECONDS_SINCE_AINNC_START )); then
+        secondsStillToWaitForStack=$(( MINIMUM_SECONDS_SINCE_AINNC_START - secondsSinceStackStart ))
+        reportProblem "The AI-NNC started only ${secondsSinceStackStart} seconds ago. Wait another ${secondsStillToWaitForStack} seconds (5 minutes in total)."
+    fi
+fi
+
 
 # 9. Screen blanking off: DPMS disabled and screen saver timeout 0
 xsetQueryOutput=$(xset q 2>/dev/null)
@@ -121,7 +144,9 @@ fi
 
 if [[ "$allChecksPassed" == true ]]; then
     echo "True"
-    exit 0
+    cd ..
+    source .venv/bin/activate
+    systemd-inhibit --what=idle:sleep --why="energy measurement" python3 codeCarbonBasic.py
 else
     echo "False"
     exit 1
