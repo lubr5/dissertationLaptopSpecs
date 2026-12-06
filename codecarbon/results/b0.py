@@ -15,7 +15,8 @@ from datetime import datetime, timedelta
 RESULTS_DIRECTORY_PATH = os.path.dirname(os.path.abspath(__file__))
 # Valid B0 sessions
 VALID_B0_SESSION_TIMESTAMPS = ["2026-11-18_22-26-49", "2026-11-18_23-01-59","2026-11-19_11-04-18","2026-11-19_12-00-05", "2026-11-21_22-33-23", "2026-11-21_23-14-42","2026-11-21_23-50-55",
-    "2026-11-22_13-08-07","2026-11-22_14-06-01","2026-11-22_15-54-21","2026-11-22_17-47-09","2026-11-22_22-05-53","2026-11-23_13-33-28","2026-11-23_17-37-42",
+    "2026-11-22_13-08-07","2026-11-22_14-06-01","2026-11-22_15-54-21","2026-11-22_17-47-09","2026-11-22_22-05-53","2026-11-23_13-33-28","2026-11-23_17-37-42", "2026-12-06_14-54-55",
+    "2026-12-06_15-34-22", "2026-12-06_16-50-43"
 ]
 EXCLUDED_INDEX = "0" # Step 2: the run number that is left out (CodeCarbon start-up)
 SAME_BOOT_SECONDS = 60  # boot moments closer than this are the same boot
@@ -75,9 +76,9 @@ def calculateStats(values):
     # Step 6: standard deviation between boots (distance from mean, squared, summed, / (n - 1), square root)
     standardDeviation = statistics.stdev(values)  # uses n - 1
     # Step 7: 95% confidence interval
-    degreesOfFreedom = numberOfValues - 1  # Step 7: 9 boots -> 8
-    tCritical = T_CRITICAL_95_BY_DEGREES_OF_FREEDOM[degreesOfFreedom]  # Step 7: look up 2.306
-    standardError = standardDeviation / math.sqrt(numberOfValues)  # Step 7: SD / sqrt(9)
+    degreesOfFreedom = numberOfValues - 1  # Step 7: n boots -> n-1
+    tCritical = T_CRITICAL_95_BY_DEGREES_OF_FREEDOM[degreesOfFreedom]  # Step 7: look up t for n-1
+    standardError = standardDeviation / math.sqrt(numberOfValues)  # Step 7: SD / sqrt(n)
     halfWidth = tCritical * standardError  # Step 7: x 2.306
     return meanValue, standardDeviation, meanValue - halfWidth, meanValue + halfWidth  # Step 7: mean - half, mean + half
 
